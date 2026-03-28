@@ -1,0 +1,40 @@
+name: "HomeWizard Slide Local"
+description: "Auto-discovers and controls HomeWizard Slide curtain motors on your local network"
+version: "1.0.0"
+slug: "homewizard-slide-local"
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+  - i386
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: "Web UI and REST API"
+options:
+  slide_passwords:
+    - id: ""
+      password: ""
+  poll_interval: 15000
+  api_port: 8099
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+schema:
+  slide_passwords:
+    - id: str
+      password: str
+  poll_interval: int
+  api_port: port
+  mqtt_host: str?
+  mqtt_port: port
+  mqtt_username: str?
+  mqtt_password: str?
+mqtt:
+  need: false
+init: false
+startup: "application"
+boot: "auto"
+host_network: true
